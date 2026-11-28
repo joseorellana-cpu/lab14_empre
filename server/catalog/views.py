@@ -1,6 +1,6 @@
 """ViewSets of the catalog."""
 from django.db.models import ProtectedError
-from rest_framework import status, viewsets
+from rest_framework import permissions, status, viewsets
 from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
 from rest_framework.response import Response
 
@@ -8,7 +8,15 @@ from .models import Category, Product
 from .serializers import CategorySerializer, ProductSerializer
 
 
+class IsStaffOrReadOnly(permissions.BasePermission):
+    """Anyone can read the catalog; only the store staff (is_staff) can change it."""
+
+    def has_permission(self, request, view):
+        return request.method in permissions.SAFE_METHODS or bool(request.user and request.user.is_staff)
+
+
 class CategoryViewSet(viewsets.ModelViewSet):
+    permission_classes = [IsStaffOrReadOnly]
     queryset = Category.objects.all()
     serializer_class = CategorySerializer
 
@@ -27,6 +35,7 @@ class ProductViewSet(viewsets.ModelViewSet):
     """CRUD of products. `?category=<id>` filters by category; JSON or multipart (to upload the image)."""
 
     serializer_class = ProductSerializer
+    permission_classes = [IsStaffOrReadOnly]
     parser_classes = [JSONParser, MultiPartParser, FormParser]
 
     def get_queryset(self):

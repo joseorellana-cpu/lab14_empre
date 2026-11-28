@@ -1,6 +1,8 @@
 """API tests of the catalog: nested category, filter by category and CRUD."""
 from decimal import Decimal
 
+from django.contrib.auth import get_user_model
+
 from django.db import connection
 from django.test.utils import CaptureQueriesContext
 from rest_framework import status
@@ -17,6 +19,11 @@ class CatalogApiTests(APITestCase):
         for i in range(5):
             Product.objects.create(category=cls.books, name=f"Libro {i}", price=Decimal("10.00"), stock=3)
         Product.objects.create(category=cls.home, name="Taza", price=Decimal("5.50"), stock=10)
+        cls.staff = get_user_model().objects.create_user("tienda", password="x-staff-test", is_staff=True)
+
+    def setUp(self):
+        # Writes to the catalog are for the store staff (S14); reads stay public.
+        self.client.force_authenticate(self.staff)
 
     def test_list_nests_the_category_with_its_description(self):
         response = self.client.get("/api/products/")
@@ -64,3 +71,9 @@ class CatalogApiTests(APITestCase):
     def test_a_category_with_products_cannot_be_deleted(self):
         response = self.client.delete(f"/api/categories/{self.home.id}/")
         self.assertEqual(response.status_code, status.HTTP_409_CONFLICT)
+
+    def test_anonymous_can_read_but_not_write(self):
+        self.client.force_authenticate(None)
+        self.assertEqual(self.client.get("/api/products/").status_code, status.HTTP_200_OK)
+        response = self.client.post("/api/products/", {"name": "X", "price": "1", "category_id": self.books.id}, format="json")
+        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)

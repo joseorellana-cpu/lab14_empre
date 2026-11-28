@@ -15,6 +15,8 @@ urlpatterns = [
     path("api/health/", health),
     path("api/", include("productos.urls")),
     path("api/", include("catalog.urls")),
+    path("api/", include("accounts.urls")),
+    path("api/", include("orders.urls")),
 ]
 
 # Product images in development (in production the web server serves MEDIA_ROOT).

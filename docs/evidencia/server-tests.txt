@@ -1,8 +1,8 @@
 Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
-Found 8 test(s).
+Found 19 test(s).
 Operations to perform:
   Synchronize unmigrated apps: corsheaders, messages, rest_framework, staticfiles
-  Apply all migrations: admin, auth, catalog, contenttypes, productos, sessions
+  Apply all migrations: admin, auth, authtoken, catalog, contenttypes, orders, productos, sessions
 Synchronizing apps without migrations:
   Creating tables...
     Running deferred SQL...
@@ -24,12 +24,27 @@ Running migrations:
   Applying auth.0010_alter_group_name_max_length... OK
   Applying auth.0011_update_proxy_permissions... OK
   Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying authtoken.0001_initial... OK
+  Applying authtoken.0002_auto_20160226_1747... OK
+  Applying authtoken.0003_tokenproxy... OK
+  Applying authtoken.0004_alter_tokenproxy_options... OK
   Applying catalog.0001_initial... OK
   Applying catalog.0002_alter_category_description_alter_category_name_and_more... OK
+  Applying orders.0001_initial... OK
   Applying productos.0001_initial... OK
   Applying sessions.0001_initial... OK
 System check identified no issues (0 silenced).
+test_empty_fields_are_reported (accounts.tests.LoginTests.test_empty_fields_are_reported) ... Bad Request: /api/auth/login/
+ok
+test_login_returns_identity_and_token (accounts.tests.LoginTests.test_login_returns_identity_and_token) ... ok
+test_me_needs_the_token_and_logout_invalidates_it (accounts.tests.LoginTests.test_me_needs_the_token_and_logout_invalidates_it) ... Unauthorized: /api/auth/me/
+Unauthorized: /api/auth/me/
+ok
+test_wrong_password_is_rejected_without_saying_which_part_failed (accounts.tests.LoginTests.test_wrong_password_is_rejected_without_saying_which_part_failed) ... Bad Request: /api/auth/login/
+ok
 test_a_category_with_products_cannot_be_deleted (catalog.tests.CatalogApiTests.test_a_category_with_products_cannot_be_deleted) ... Conflict: /api/categories/2/
+ok
+test_anonymous_can_read_but_not_write (catalog.tests.CatalogApiTests.test_anonymous_can_read_but_not_write) ... Unauthorized: /api/products/
 ok
 test_categories_are_listed_from_the_api (catalog.tests.CatalogApiTests.test_categories_are_listed_from_the_api) ... ok
 test_create_validates_name_price_and_category (catalog.tests.CatalogApiTests.test_create_validates_name_price_and_category) ... Bad Request: /api/products/
@@ -39,9 +54,23 @@ test_filter_by_category (catalog.tests.CatalogApiTests.test_filter_by_category) 
 test_list_nests_the_category_with_its_description (catalog.tests.CatalogApiTests.test_list_nests_the_category_with_its_description) ... ok
 test_one_request_one_query_however_many_products (catalog.tests.CatalogApiTests.test_one_request_one_query_however_many_products) ... ok
 test_update_and_delete (catalog.tests.CatalogApiTests.test_update_and_delete) ... ok
+test_a_failed_order_changes_nothing (orders.tests.OrderApiTests.test_a_failed_order_changes_nothing) ... Bad Request: /api/orders/
+ok
+test_my_orders_lists_only_my_orders (orders.tests.OrderApiTests.test_my_orders_lists_only_my_orders) ... Not Found: /api/orders/2/
+ok
+test_orders_require_identity (orders.tests.OrderApiTests.test_orders_require_identity) ... Unauthorized: /api/orders/
+Unauthorized: /api/orders/
+ok
+test_server_computes_total_with_its_prices_and_discounts_stock (orders.tests.OrderApiTests.test_server_computes_total_with_its_prices_and_discounts_stock) ... ok
+test_the_last_unit_only_one_order_wins (orders.tests.OrderApiTests.test_the_last_unit_only_one_order_wins) ... Bad Request: /api/orders/
+ok
+test_validation_of_lines (orders.tests.OrderApiTests.test_validation_of_lines) ... Bad Request: /api/orders/
+Bad Request: /api/orders/
+Bad Request: /api/orders/
+ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 0.043s
+Ran 19 tests in 3.463s
 
 OK
 Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
