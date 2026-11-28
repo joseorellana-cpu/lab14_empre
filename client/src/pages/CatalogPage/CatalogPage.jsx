@@ -4,12 +4,14 @@ import CategoryFilter from "../../components/CategoryFilter/CategoryFilter";
 import ProductCard from "../../components/ProductCard/ProductCard";
 import categoryService from "../../services/categoryService";
 import productService from "../../services/productService";
+import { useAuth } from "../../context/AuthContext";
 import { getErrorMessage } from "../../utils/getErrorMessage";
 
 // The catalog. It loads through the services inside effects (never axios), shows the three states of the request
 // and filters by category with the categories that the API returns. The chosen category lives in the address
 // (?categoria=<id>), so it survives a reload and can be shared.
 export default function CatalogPage() {
+  const { user } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
   const category = searchParams.get("categoria") ?? "";
 
@@ -71,9 +73,11 @@ export default function CatalogPage() {
           <h1>Catálogo</h1>
           <p className="muted">{chosen ? chosen.description : "Todos los productos de la tienda."}</p>
         </div>
-        <Link className="btn btn-primary" to="/productos/nuevo">
-          + Nuevo producto
-        </Link>
+        {user?.is_staff && (
+          <Link className="btn btn-primary" to="/productos/nuevo">
+            + Nuevo producto
+          </Link>
+        )}
       </div>
 
       <CategoryFilter categories={categories} value={category} onChange={chooseCategory} />

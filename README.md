@@ -1,8 +1,21 @@
-# Laboratorio 13 – Estructura de una aplicación de comercio electrónico
+# Laboratorio 14 – Componentes de una aplicación de comercio electrónico
 
-Proyecto acumulativo del curso **Desarrollo de Aplicaciones Empresariales** (Tecsup, 4-C24-A). Parte del proyecto de
-la semana 12 y lo convierte en la base de una tienda: un **catálogo** con categorías y productos servido por Django
-REST Framework y consumido por React a través de una **capa de servicios**.
+Proyecto acumulativo del curso **Desarrollo de Aplicaciones Empresariales** (Tecsup, 4-C24-A). Parte de la tienda de la
+semana 13 (catálogo con categorías y productos) y le añade **pedidos**, **ingreso con token**, **carrito** compartido y
+la pantalla **mis pedidos**.
+
+## Novedades de la semana 14
+
+| Pieza | Dónde vive | Qué hace |
+|---|---|---|
+| `Order` y `OrderItem` | `server/orders/models.py`, `admin.py` | Pedido con usuario, fecha, estado y total; cada línea guarda el precio del momento. En el admin, las líneas van dentro del pedido. |
+| Ingreso | `server/accounts/` | `POST /api/auth/login/` valida con Django y devuelve `{token, user}` (TokenAuthentication). También `GET /api/auth/me/` y `POST /api/auth/logout/`. |
+| Pedidos | `server/orders/views.py`, `serializers.py` | `IsAuthenticated`; el servidor calcula el total con sus precios y descuenta el stock en una transacción. `GET /api/orders/` devuelve solo los pedidos del usuario. |
+| Sesión | `client/src/context/AuthContext.jsx` | Identidad y token en el estado y en `localStorage`; el token va en `Authorization: Token <key>`. |
+| Carrito | `client/src/context/CartContext.jsx` | Estado compartido en la raíz (agregar, cambiar cantidad, quitar), contador en la cabecera y persistencia en `localStorage`. |
+| Rutas | `client/src/App.jsx` | Catálogo, detalle, carrito, ingreso y mis pedidos (protegida con `RequireAuth`). |
+
+El catálogo se lee sin ingresar; crear, editar o borrar productos exige un usuario del personal (`is_staff`).
 
 ## Reparto entre servidor y cliente
 
@@ -50,7 +63,7 @@ pip install -r requirements.txt
 cp .env.example .env            # y completa los valores
 python manage.py migrate
 python manage.py seed_catalog   # 3 categorías y 9 productos con imagen
-python manage.py createsuperuser
+python manage.py createsuperuser   # y crea desde /admin/ dos usuarios de prueba
 python manage.py runserver 8000
 ```
 API en `http://127.0.0.1:8000/api/`, administrador en `http://127.0.0.1:8000/admin/`. Las imágenes subidas se guardan en
@@ -76,11 +89,16 @@ Cliente en `http://localhost:5173/`. CORS solo admite ese origen (`CORS_ALLOWED_
 | GET | `/api/products/?category={id}` | Productos de una categoría |
 | POST | `/api/products/` | Crear producto (JSON o multipart con imagen) |
 | GET/PATCH/PUT/DELETE | `/api/products/{id}/` | Detalle, modificar, borrar |
+| POST | `/api/auth/login/` | Ingreso: `{username, password}` → `{token, user}` |
+| GET | `/api/auth/me/` | Identidad del token (401 sin token) |
+| POST | `/api/auth/logout/` | Invalida el token |
+| GET | `/api/orders/` | Mis pedidos (requiere token) |
+| POST | `/api/orders/` | Crear pedido `{items:[{product_id, quantity}]}` (requiere token) |
 | GET | `/api/health/` | Comprobación de vida |
 
 ## Verificación
 ```bash
-cd server && python manage.py test catalog     # 8 pruebas de la API
+cd server && python manage.py test             # 19 pruebas: catálogo, ingreso y pedidos
 cd client && npm run build
 ```
 

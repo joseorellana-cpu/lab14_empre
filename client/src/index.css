@@ -55,3 +55,27 @@ select { width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6p
 .form-actions { display: flex; justify-content: flex-end; gap: 8px; }
 .form-actions .btn { text-decoration: none; }
 .error-box { margin-bottom: 12px; }
+
+
+/* --- Lab 14: session, cart, detail and orders --- */
+.topbar nav { display: flex; align-items: center; gap: 14px; }
+.cart-count { display: inline-block; min-width: 22px; padding: 1px 7px; margin-left: 4px; border-radius: 999px; background: #f59e0b; color: #111; font-size: 12px; font-weight: 700; text-align: center; }
+.session { display: inline-flex; align-items: center; gap: 8px; color: #fff; }
+.session-name { font-weight: 600; }
+.btn-sm { padding: 4px 10px; font-size: 13px; }
+.product-card-body h3 a { color: inherit; text-decoration: none; }
+.product-card-body h3 a:hover { text-decoration: underline; }
+.detail { display: grid; grid-template-columns: minmax(240px, 420px) 1fr; gap: 24px; }
+.detail img { width: 100%; border-radius: 8px; }
+.detail-body h1 { margin: 8px 0; }
+.detail-actions { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+.detail-actions input { width: 80px; }
+.cart-table input { width: 80px; }
+.cart-summary { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; margin-top: 16px; }
+.cart-total { font-size: 18px; margin: 0; }
+.ok-text { color: #15803d; }
+.ok-box { background: #dcfce7; border: 1px solid #86efac; color: #14532d; padding: 12px; border-radius: 6px; margin-bottom: 12px; }
+.order { margin-bottom: 12px; }
+.order-header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.order ul { margin: 8px 0 0; }
+@media (max-width: 720px) { .detail { grid-template-columns: 1fr; } }

@@ -1,0 +1,31 @@
+$ POST /api/auth/login/ (contraseña incorrecta)
+> {"username":"cliente1","password":"<incorrecta>"}
+< 400 {"detail":["Usuario o contraseña incorrectos."]}
+
+$ POST /api/auth/login/ (campos vacíos)
+> {"username":"","password":""}
+< 400 {"username":["Escribe tu usuario."],"password":["Escribe tu contraseña."]}
+
+$ POST /api/auth/login/ (credenciales correctas)
+> {"username":"cliente2","password":"<la acordada>"}
+< 200 {"token":"<40 caracteres hex>","user":{"id":3,"username":"cliente2","first_name":"Beto","last_name":"","email":"","is_staff":false}}
+
+$ GET /api/orders/ sin token
+> (sin cabecera Authorization)
+< 401 {"detail":"Las credenciales de autenticación no se proveyeron."}
+
+$ GET /api/auth/me/ con token
+> Authorization: Token <token>
+< 200 {"id":3,"username":"cliente2","first_name":"Beto","last_name":"","email":"","is_staff":false}
+
+$ POST /api/orders/ (Beto, primera orden de la última unidad)
+> {"items":[{"product_id":9,"quantity":1}]}  stock antes: 1
+< 201 {"id":2,"created_at":"2026-11-27T23:50:43.731830-05:00","status":"pending","status_display":"Pendiente de pago","total":"110.00","items":[{"id":3,"product":{"id":9,"name":"Patrones de diseño"},"quantity":1,"unit_price":"110.00","subtotal":"110.00"}]}
+
+$ POST /api/orders/ (Beto, segunda orden seguida del mismo producto)
+> {"items":[{"product_id":9,"quantity":1}]}
+< 400 {"detail":"No hay stock suficiente de «Patrones de diseño»: quedan 0 y pediste 1."}
+
+$ GET /api/orders/ (Beto: solo sus pedidos)
+> Authorization: Token <token de Beto>
+< 200 [{"id":2,"created_at":"2026-11-27T23:50:43.731830-05:00","status":"pending","status_display":"Pendiente de pago","total":"110.00","items":[{"id":3,"product":{"id":9,"name":"Patrones de diseño"},"quantity":1,"unit_price":"110.00","subtotal":"110.00"}]}]

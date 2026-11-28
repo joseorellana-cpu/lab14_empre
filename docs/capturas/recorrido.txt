@@ -1,180 +1,34 @@
-== GET /api/products/ (primeros 600 caracteres)
-[{"id":19,"name":"Audífonos inalámbricos","description":"Bluetooth 5.3, 30 horas de batería.","price":"149.90","stock":12,"image":"http://127.0.0.1:8001/media/products/audifonos-inalambricos.png","category":{"id":7,"name":"Electrónica","description":"Equipos y accesorios para estudiar y trabajar."},"updated_at":"2026-11-27T23:06:21.787109-05:00"},{"id":22,"name":"Cafetera de goteo","description":"1,2 litros, apagado automático.","price":"129.00","stock":5,"image":"http://127.0.0.1:8001/media/products/cafetera-de-goteo.png","category":{"id":8,"name":"Hogar","description":"Artículos para la casa
+== Carrito tras recargar
+contador antes de recargar: 3 · después de recargar: 3
 
-== Catálogo con datos
-Catálogo
+== Carrito
+Carrito
+Producto	Precio	Cantidad	Subtotal	
+Teclado mecánico	S/ 219.00		S/ 438.00	Quitar
+Set de tazas de cerámica	S/ 45.00		S/ 45.00	Quitar
 
-Todos los productos de la tienda.
+Total provisional: S/ 483.00
 
-+ Nuevo producto
-Todas
-Electrónica
-Hogar
-Libros
-Electrónica
-Audífonos inalámbricos
+Este total es provisional: lo confirma el servidor al crear el pedido, con los precios y las existencias de ese momento.
 
-Bluetooth 5.3, 30 horas de batería.
+Ingresar para confirmar
 
-S/ 149.90
+== Confirmar sin sesión
+redirige a /ingresar?next=/carrito
 
-12 en stock
+== Tras ingresar
+Hola, Ana · ruta /carrito · localStorage tiene sesión: true
 
-Editar
-Eliminar
-Hogar
-Cafetera de goteo
+== Pedido confirmado
+Pedido #1 creado. Total confirmado por el servidor: S/ 483.00 · Pendiente de pago.
+existencias de «Teclado mecánico»: 7 → 5 · contador del carrito: 0
 
-1,2 litros, apagado automático.
+== Última unidad desde la interfaz (Ana confirma después de Beto)
+El servidor no aceptó el pedido. No hay stock suficiente de «Patrones de diseño»: quedan 0 y pediste 1.
+el carrito conserva la línea: 1 · stock final: 0
 
-S/ 129.00
-
-5 en stock
-
-Editar
-Eliminar
-Libros
-Django para profesionales
-
-Proyectos web con Django 5 y DRF.
-
-S/ 98.00
-
-6 en stock
-
-Editar
-Eliminar
-Hogar
-Lámpara de escritorio LED
-
-Tres tonos de luz, brazo flexible.
-
-S/ 89.90
-
-9 en stock
-
-Editar
-Eliminar
-Electrónica
-Mouse ergonómico
-
-Inalámbrico, 6 botones, 1600 DPI.
-
-S/ 79.50
-
-20 en stock
-
-Editar
-Eliminar
-Libros
-Patrones de diseño
-
-Soluciones clásicas aplicadas a JavaScript.
-
-S/ 110.00
-
-1 en stock
-
-Editar
-Eliminar
-Libros
-React desde cero
-
-Componentes, hooks y consumo de APIs.
-
-S/ 85.00
-
-8 en stock
-
-Editar
-Eliminar
-Hogar
-Set de tazas de cerámica
-
-Cuatro tazas de 350 ml.
-
-S/ 45.00
-
-15 en stock
-
-Editar
-Eliminar
-Electrónica
-Teclado mecánico
-
-Switches rojos, distribución en español.
-
-S/ 219.00
-
-7 en stock
-
-Editar
-Eliminar
-
-== Filtro Libros (URL http://localhost:5173/?categoria=9)
-Catálogo
-
-Libros técnicos de programación y desarrollo web.
-
-+ Nuevo producto
-Todas
-Electrónica
-Hogar
-Libros
-Libros
-Django para profesionales
-
-Proyectos web con Django 5 y DRF.
-
-S/ 98.00
-
-6 en stock
-
-Editar
-Eliminar
-Libros
-Patrones de diseño
-
-Soluciones clásicas aplicadas a JavaScript.
-
-S/ 110.00
-
-1 en stock
-
-Editar
-Eliminar
-Libros
-React desde cero
-
-Componentes, hooks y consumo de APIs.
-
-S/ 85.00
-
-8 en stock
-
-Editar
-Eliminar
-
-== Catálogo con la API sin responder
-Catálogo
-
-Todos los productos de la tienda.
-
-+ Nuevo producto
-Todas
-Electrónica
-Hogar
-Libros
-
-No se pudo conectar con el servidor. Verifica que el backend este corriendo y la configuracion de CORS.
-
-Reintentar
-
-== Tras editar
-Mochila para laptop | S/ 139.90
-
-== Borrado sin recargar
-tarjetas antes: 10 · después: 9 · navegaciones de la página: 1 (no hubo recarga)
+== Mis pedidos sin sesión
+redirige a /ingresar?next=%2Fmis-pedidos
 
 == Consola
 [debug] [vite] connecting...
@@ -183,6 +37,11 @@ tarjetas antes: 10 · después: 9 · navegaciones de la página: 1 (no hubo reca
 [warning] ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
 [warning] ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
 [debug] [vite] connecting...
+[debug] [vite] connected.
+[info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[warning] ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+[warning] ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+[debug] [vite] connecting...
 [info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
 [warning] ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
 [warning] ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
@@ -192,6 +51,11 @@ tarjetas antes: 10 · después: 9 · navegaciones de la página: 1 (no hubo reca
 [warning] ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
 [warning] ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
 [debug] [vite] connected.
+[debug] [vite] connecting...
+[info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[debug] [vite] connected.
+[warning] ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+[warning] ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
 [debug] [vite] connecting...
 [info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
 [warning] ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.

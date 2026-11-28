@@ -70,7 +70,7 @@ Bad Request: /api/orders/
 ok
 
 ----------------------------------------------------------------------
-Ran 19 tests in 3.463s
+Ran 19 tests in 2.592s
 
 OK
 Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
